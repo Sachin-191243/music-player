@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Playlist Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1>🎵 Music Player</h1>
+            <div class="file-upload-container">
+                <label for="fileInput" class="file-upload-btn">
+                    <span>📁 Add Songs</span>
+                </label>
+                <input type="file" id="fileInput" accept="audio/mp3,audio/mpeg" multiple hidden>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Sidebar for Playlists -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>Playlists</h2>
+                    <button id="createPlaylistBtn" class="icon-btn" title="Create New Playlist">+</button>
+                </div>
+                
+                <div class="playlist-list">
+                    <div class="playlist-item active" data-playlist="all">
+                        <span>🎵 All Songs</span>
+                    </div>
+                    <div class="playlist-item" data-playlist="favorites">
+                        <span>❤️ Favorites</span>
+                    </div>
+                </div>
+
+                <div id="customPlaylists" class="custom-playlists"></div>
+            </aside>
+
+            <!-- Song List Section -->
+            <main class="song-list-container">
+                <div class="song-list-header">
+                    <h2 id="currentPlaylistTitle">All Songs</h2>
+                    <span id="songCount" class="song-count">0 songs</span>
+                </div>
+                <div id="songList" class="song-list">
+                    <div class="empty-state">
+                        <p>📂 No songs added yet</p>
+                        <p class="empty-subtitle">Click "Add Songs" to get started</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Player Controls (Fixed at Bottom) -->
+        <div class="player-container">
+            <!-- Now Playing Info -->
+            <div class="now-playing">
+                <div class="song-info">
+                    <div class="song-title" id="currentSongTitle">No song playing</div>
+                    <div class="song-artist" id="currentSongArtist">Select a song to play</div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <span id="currentTime" class="time">0:00</span>
+                <input type="range" id="seekBar" class="seek-bar" value="0" min="0" max="100">
+                <span id="duration" class="time">0:00</span>
+            </div>
+
+            <!-- Control Buttons -->
+            <div class="controls">
+                <button id="prevBtn" class="control-btn" title="Previous">⏮</button>
+                <button id="playPauseBtn" class="control-btn play-btn" title="Play">▶️</button>
+                <button id="nextBtn" class="control-btn" title="Next">⏭</button>
+                <div class="volume-control">
+                    <span class="volume-icon">🔊</span>
+                    <input type="range" id="volumeBar" class="volume-bar" value="70" min="0" max="100">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Creating Playlist -->
+    <div id="playlistModal" class="modal">
+        <div class="modal-content">
+            <h3>Create New Playlist</h3>
+            <input type="text" id="playlistNameInput" placeholder="Enter playlist name" maxlength="30">
+            <div class="modal-actions">
+                <button id="cancelPlaylistBtn" class="btn-secondary">Cancel</button>
+                <button id="confirmPlaylistBtn" class="btn-primary">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Element (Hidden) -->
+    <audio id="audioPlayer"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
